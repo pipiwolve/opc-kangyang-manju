@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>适老化播放页（骨架）· 康养陪伴漫剧</title>
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body data-page="play">
+
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="index.html">康养陪伴漫剧 <span class="sub">原型骨架</span></a>
+    <nav class="nav" aria-label="原型页面导航">
+      <a href="index.html" data-page="index">总览</a>
+      <a href="play.html" data-page="play">播放页</a>
+      <a href="family.html" data-page="family">家庭留言</a>
+      <a href="admin.html" data-page="admin">运营后台</a>
+    </nav>
+    <div class="fs-group" role="group" aria-label="字号">
+      <span class="lab">字号</span>
+      <button class="btn" type="button" data-fs-set="md" aria-pressed="true">默认</button>
+      <button class="btn" type="button" data-fs-set="lg" aria-pressed="false">大</button>
+      <button class="btn" type="button" data-fs-set="xl" aria-pressed="false">更大</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="page-head">
+    <div class="kicker">L2 · 播放与交互层</div>
+    <h1>单集观看页</h1>
+    <p>打开即播，一屏只放一集。字幕默认大字号、不超过两行；除播放、字号、语速、留言外，其它入口一律收起。</p>
+    <div class="chips">
+      <span class="chip skeleton">骨架 · 视频源未接入</span>
+      <span class="chip">三步：打开—播放—留言</span>
+    </div>
+  </div>
+
+  <div class="notice plain">
+    本页是页面骨架：没有真实视频、字幕文件与语音合成，按钮只演示交互状态。第 01 集标题与字幕均为占位文案。
+  </div>
+
+  <section aria-labelledby="player-heading">
+    <h2 class="sr-only" id="player-heading">播放器</h2>
+    <div class="player">
+      <div class="stage">
+        <span class="badge">第 01 集 · 示例</span>
+        <p class="frame-hint">
+          <b>分镜画面位</b>
+          竖屏条漫式分镜在此播放<br>待接入成片（画面 + 配音 + 字幕文件）
+        </p>
+      </div>
+
+      <div class="subtitle" id="subtitle">
+        <span>示例字幕（占位）：这一集只讲一件事，慢慢看，不着急。</span>
+      </div>
+
+      <div class="controls">
+        <button class="btn play" type="button" id="btn-play" aria-pressed="false">播放</button>
+        <button class="btn" type="button" id="btn-speed" data-slow="true">语速：慢</button>
+        <button class="btn" type="button" id="btn-sub" aria-pressed="false">字幕：开</button>
+        <button class="btn" type="button" id="btn-speech" aria-pressed="false">语音播报：关</button>
+        <span class="spacer"></span>
+        <a class="btn" href="family.html">写留言</a>
+      </div>
+    </div>
+
+    <p class="form-state" id="play-state" role="status" style="margin:.55rem 0 0">
+      未开始（骨架演示，无真实视频源）
+    </p>
+
+    <ol class="steps" aria-label="打开—播放—留言三步">
+      <li data-state="done"><b>1 打开</b>从首页或群里的链接直接进入本页</li>
+      <li data-state="now"><b>2 播放</b>点一次播放，画面与字幕同时开始</li>
+      <li data-state=""><b>3 留言</b>看完在下方留一句话或一段语音</li>
+    </ol>
+  </section>
+
+  <div class="section-title">
+    <span class="no">01</span>本集来源
+    <span class="hint">未登记来源不进发布队列</span>
+  </div>
+  <div class="source">
+    <span><span class="k">来源机构</span><span class="placeholder">待填</span></span>
+    <span><span class="k">发布年份</span><span class="placeholder">待填</span></span>
+    <span><span class="k">原文标识</span><span class="placeholder">待填</span></span>
+    <span><span class="k">核验状态</span><span class="status todo">未核验</span></span>
+  </div>
+  <p style="font-size:.8rem;color:#7A6A5F;margin:.45rem 0 0">
+    三个字段由后台「来源核验」视图登记，第三人应能按登记信息找到原文（R1）。
+  </p>
+
+  <div class="section-title">
+    <span class="no">02</span>看完之后
+  </div>
+  <div class="card">
+    <h3>留一句话，成为下次通话的话题</h3>
+    <p>留言按集聚合，老人和子女看到的是同一批内容。骨架阶段只保留入口与列表结构，不接后端。</p>
+    <div class="btn-row" style="margin-top:.7rem">
+      <a class="btn btn-primary" href="family.html">去留言</a>
+      <a class="btn" href="index.html">返回原型总览</a>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <p class="disclaimer">科普内容，不替代就医。健康内容仅作科普，不构成医疗建议或诊断。</p>
+  <p class="meta">康养陪伴漫剧 · 原型骨架 · 第 01 集（占位）· 内部草稿，非上线产品</p>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
