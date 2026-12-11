@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>康养陪伴漫剧 · 内部项目发布页（草稿）</title>
+<style>
+  :root{
+    --bg:#FBF7F1; --ink:#2B2320; --ink2:#5D4E45; --line:#E8DDCE;
+    --accent:#C2571F; --accent-2:#8C3A12; --soft:#F7E7D8; --card:#FFFFFF;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    font-size:17px; line-height:1.78; letter-spacing:.01em;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 18px 56px}
+  .poster{margin:0 -18px 22px}
+  .poster img{display:block; width:100%; height:auto}
+  .poster-fallback{
+    margin:0 -18px 22px; padding:54px 18px; text-align:center;
+    background:linear-gradient(160deg,#F7E7D8,#EFE2D3 60%,#E9DCCB);
+    border-bottom:1px solid var(--line);
+  }
+  .poster-fallback strong{display:block; font-size:22px; color:var(--accent-2); letter-spacing:.08em}
+  .poster-fallback span{display:block; margin-top:6px; font-size:14px; color:var(--ink2)}
+
+  h1{font-size:30px; line-height:1.35; margin:0 0 10px; letter-spacing:.02em}
+  .sub{margin:0 0 14px; font-size:18px; color:var(--ink2)}
+  .meta{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 22px}
+  .chip{
+    font-size:13px; padding:4px 10px; border-radius:999px;
+    background:var(--soft); color:var(--accent-2); border:1px solid #EBD3BE;
+  }
+  .chip.draft{background:#FFF4E6; color:#8A5A1B; border-color:#EBD9B9}
+
+  .notice{
+    border-left:4px solid var(--accent); background:#FFF6EC;
+    padding:12px 14px; margin:0 0 34px; font-size:15px; color:#5A3A22;
+    border-radius:0 8px 8px 0;
+  }
+
+  section{margin:0 0 40px}
+  h2{
+    font-size:21px; margin:0 0 6px; padding-top:2px; letter-spacing:.02em;
+    display:flex; align-items:baseline; gap:10px;
+  }
+  h2 .no{
+    font-size:13px; color:var(--accent); font-weight:700; letter-spacing:.14em;
+    border:1px solid #E4C9B3; border-radius:6px; padding:1px 7px;
+  }
+  .lead{margin:0 0 16px; font-size:15px; color:var(--ink2)}
+  .note{font-size:13.5px; color:#7A6A5F; margin:10px 0 0}
+
+  ul{list-style:none; margin:0; padding:0}
+  .pain li{
+    background:var(--card); border:1px solid var(--line); border-radius:10px;
+    padding:13px 15px; margin:0 0 10px; font-size:16px;
+  }
+  .pain b{color:var(--accent-2); font-weight:600}
+  .pain em{font-style:normal; color:var(--ink2)}
+
+  .grid{display:grid; gap:10px}
+  .mod{
+    background:var(--card); border:1px solid var(--line); border-radius:10px;
+    padding:14px 15px;
+  }
+  .mod .t{display:flex; align-items:center; gap:8px; font-weight:600; margin:0 0 4px; font-size:16.5px}
+  .mod .t i{
+    font-style:normal; font-size:12px; font-weight:700; color:#fff; background:var(--accent);
+    width:20px; height:20px; border-radius:5px; display:inline-flex; align-items:center; justify-content:center;
+  }
+  .mod p{margin:0; font-size:15.5px; color:var(--ink2)}
+
+  .hl li{
+    background:var(--card); border:1px solid var(--line); border-left:3px solid var(--accent);
+    border-radius:8px; padding:12px 14px; margin:0 0 10px;
+  }
+  .hl .txt{font-size:16px}
+  .hl .tag{
+    display:inline-block; margin-top:6px; font-size:12.5px; letter-spacing:.03em;
+    background:#FFF1E2; color:#8A4A18; border:1px dashed #E2BE9C; border-radius:5px; padding:2px 8px;
+  }
+
+  .layer{
+    background:var(--card); border:1px solid var(--line); border-radius:10px;
+    padding:13px 15px; margin:0 0 10px;
+  }
+  .layer .h{display:flex; align-items:center; gap:8px; margin:0 0 4px}
+  .layer .h span:first-child{font-weight:600; font-size:16.5px}
+  .layer .h .lv{font-size:12px; color:var(--accent); letter-spacing:.1em}
+  .layer p{margin:0; font-size:15.3px; color:var(--ink2)}
+  .layer p + p{margin-top:3px}
+  .layer .out{color:#6B5648}
+
+  .status{
+    display:grid; gap:10px; grid-template-columns:1fr; margin:0 0 6px;
+  }
+  .goal{
+    background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 15px;
+  }
+  .goal .k{font-size:14px; color:var(--ink2); margin:0 0 6px}
+  .goal .v{font-size:16.5px; margin:0}
+  .fill{
+    display:inline-block; min-width:58px; text-align:center;
+    background:#FFE9CF; color:#8A3D0C; border:1px dashed var(--accent);
+    border-radius:6px; padding:1px 10px; font-weight:700; letter-spacing:.06em;
+  }
+
+  .req{
+    background:var(--card); border:1px solid var(--line); border-radius:10px;
+    padding:14px 15px; margin:0 0 10px;
+  }
+  .req .t{font-weight:600; margin:0 0 6px; font-size:16.5px}
+  .req .t span{color:var(--accent); font-size:13px; letter-spacing:.1em; margin-right:6px}
+  .req .body{font-size:15.3px; color:var(--ink2); margin:0 0 8px}
+  .acc{font-size:15px; color:var(--ink); background:#FAF5EE; border-radius:8px; padding:9px 11px; margin:0}
+  .acc b{color:var(--accent-2); font-weight:600}
+
+  .join p{font-size:16px; margin:0 0 12px}
+  .rows{display:grid; gap:8px; margin:0 0 14px}
+  .row{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    background:var(--card); border:1px solid var(--line); border-radius:9px; padding:11px 13px; font-size:15.5px;
+  }
+  .row .lab{color:var(--ink2)}
+  .row .val{color:#8A3D0C; font-weight:700; letter-spacing:.06em; border-bottom:1px dashed var(--accent); padding-bottom:1px}
+  .roles{font-size:15.3px; color:var(--ink2)}
+
+  footer{
+    border-top:1px solid var(--line); padding-top:18px; margin-top:8px;
+    font-size:14px; color:var(--ink2); text-align:center; line-height:1.8;
+  }
+  footer .f1{color:var(--accent-2); letter-spacing:.04em}
+  a{color:var(--accent-2)}
+  @media (min-width:640px){
+    .status{grid-template-columns:1fr 1fr}
+    .grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="poster-fallback" role="img" aria-label="海报待生成">
+    <strong>康养陪伴漫剧</strong>
+    <span>海报待生成</span>
+  </div>
+
+  <h1>康养陪伴漫剧</h1>
+  <p class="sub">让异地子女和老人有共同可看、可聊的东西。用 AI 漫剧（分镜 + 配音 + 字幕的条漫式短剧）把健康科普讲得慢一点、清楚一点。</p>
+  <div class="meta">
+    <span class="chip">阶段：立项与验证</span>
+    <span class="chip">受众：60 岁以上老人 · 异地子女 · 社区养老与康养机构</span>
+    <span class="chip draft">内部草稿，非上线产品</span>
+  </div>
+
+  <div class="notice">
+    健康内容仅作科普，不构成医疗建议或诊断。如有身体不适或用药疑问，请咨询医生或到正规医疗机构就诊。
+  </div>
+
+  <section id="pains">
+    <h2><span class="no">01</span>用户痛点</h2>
+    <p class="lead">五条现状，按“现象—影响”写，每条一句。</p>
+    <ul class="pain">
+      <li><b>老人白天独处时间长、身边可聊的话题少</b><em>——一天下来话不多，情绪容易往下走。</em></li>
+      <li><b>现有视频字号小、节奏快、术语多</b><em>——老人看不清、跟不上，看几眼就放弃。</em></li>
+      <li><b>康养信息真假混杂、来源不清</b><em>——老人容易信错，家人往往事后才知道。</em></li>
+      <li><b>家庭成员之间没有共同内容</b><em>——通话只剩“吃了吗”，沟通没有抓手。</em></li>
+      <li><b>真人拍摄成本高、更新慢</b><em>——内容供给跟不上，一家人很快就没得看。</em></li>
+    </ul>
+  </section>
+
+  <section id="modules">
+    <h2><span class="no">02</span>功能模块</h2>
+    <p class="lead">五块能力，合起来负责“能持续做出内容”和“老人看得下去”。</p>
+    <div class="grid">
+      <div class="mod">
+        <p class="t"><i>1</i>内容生产流水线</p>
+        <p>脚本 → 分镜 → 画面 → 配音 → 字幕，一条链路产出一集条漫式短剧。一集只讲一件事，便于老人跟得上。</p>
+      </div>
+      <div class="mod">
+        <p class="t"><i>2</i>适老化播放</p>
+        <p>大字幕、慢语速、慢节奏画面，可开语音播报；单屏信息量少，操作路径短，打开即播。</p>
+      </div>
+      <div class="mod">
+        <p class="t"><i>3</i>家庭共看与留言</p>
+        <p>子女与老人看同一集，可留一句话或语音；留言聚在一集下面，成为下一次通话的话题。</p>
+      </div>
+      <div class="mod">
+        <p class="t"><i>4</i>健康内容来源标注</p>
+        <p>每条健康科普登记来源（机构或指南名称、年份、原文标识），片尾提示“科普内容，不替代就医”。</p>
+      </div>
+      <div class="mod">
+        <p class="t"><i>5</i>运营后台</p>
+        <p>选题池、发布排期、完播与留言数据，用来判断哪类题材值得继续做、哪类要换掉。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="highlights">
+    <h2><span class="no">03</span>项目亮点</h2>
+    <p class="lead">从痛点与模块推出来的四条判断，均未验证。</p>
+    <ul class="hl">
+      <li>
+        <p class="txt">条漫分镜替代真人拍摄，一集内容可以按周更新，内容供给不再被拍摄周期卡住。</p>
+        <span class="tag">假设，待验证</span>
+      </li>
+      <li>
+        <p class="txt">一集只讲一件事、字幕放大、语速放慢，老人更容易看完并说清看了什么。</p>
+        <span class="tag">假设，待验证</span>
+      </li>
+      <li>
+        <p class="txt">把“共同可看”做成固定节目，留言成为通话话题，亲子交流有具体抓手。</p>
+        <span class="tag">假设，待验证</span>
+      </li>
+      <li>
+        <p class="txt">健康科普统一标注来源与年份，家人对内容真实性更有把握，误信风险下降。</p>
+        <span class="tag">假设，待验证</span>
+      </li>
+    </ul>
+  </section>
+
+  <section id="layers">
+    <h2><span class="no">04</span>项目骨架与架构分层</h2>
+    <p class="lead">四层职责与产出如下。</p>
+    <div class="layer">
+      <div class="h"><span class="lv">L1</span><span>内容生产层</span></div>
+      <p>管选题、脚本、分镜、AI 画面、配音与字幕合成，决定“这一集讲什么、怎么讲”。</p>
+      <p class="out">产出：可发布的单集成片与素材包（脚本、分镜图、音轨、字幕文件）。</p>
+    </div>
+    <div class="layer">
+      <div class="h"><span class="lv">L2</span><span>播放与交互层</span></div>
+      <p>管老人端与子女端的观看体验：适老化播放器、语音播报、家庭共看与留言。</p>
+      <p class="out">产出：打开即播的播放页与留言入口。</p>
+    </div>
+    <div class="layer">
+      <div class="h"><span class="lv">L3</span><span>运营与数据层</span></div>
+      <p>管选题池、发布排期与效果数据：完播、留言、回访，形成下一轮选题依据。</p>
+      <p class="out">产出：选题优先级、发布台账、迭代依据。</p>
+    </div>
+    <div class="layer">
+      <div class="h"><span class="lv">L4</span><span>内容治理层</span></div>
+      <p>管来源核验、医学表述审查、版本与发布记录，是健康类内容的放行关口。</p>
+      <p class="out">产出：可追溯的审核记录与发布台账。</p>
+    </div>
+    <p class="note">初步设想，待评审。分层边界与接口在原型阶段再收敛。</p>
+  </section>
+
+  <section id="status">
+    <h2><span class="no">05</span>立项状态与里程碑</h2>
+    <p class="lead">当前处于【立项与验证】阶段，以下目标数字尚未确定。</p>
+    <div class="status">
+      <div class="goal">
+        <p class="k">目标一</p>
+        <p class="v">用 <span class="fill">待填</span> 周做出可演示原型</p>
+      </div>
+      <div class="goal">
+        <p class="k">目标二</p>
+        <p class="v">招募 <span class="fill">待填</span> 名种子用户</p>
+      </div>
+    </div>
+    <p class="note">以上周数与人数为占位符，待补充后按假设登记；数字是验证目标，不是承诺。</p>
+  </section>
+
+  <section id="reqs">
+    <h2><span class="no">06</span>三条核心需求</h2>
+    <p class="lead">这三条决定内容能不能发出去、老人能不能用下去。</p>
+
+    <div class="req">
+      <p class="t"><span>R1</span>内容来源核验</p>
+      <p class="body">所有健康类内容必须登记来源：机构或指南名称、发布年份、原文标识（链接或文献编号）。无来源、来源不可查的内容不进入发布队列。</p>
+      <p class="acc"><b>验收：</b>抽检 10 条已发布的健康内容，来源字段完整且能由第三人按登记信息找到原文；出现 1 条无法核验即判不通过，已发布内容下架复核。</p>
+    </div>
+
+    <div class="req">
+      <p class="t"><span>R2</span>适老化播放规范</p>
+      <p class="body">字幕默认大字号、单屏不超过两行；语速慢于常规短视频；画面节奏放缓；支持语音播报开关；“打开—播放—留言”三步内完成。</p>
+      <p class="acc"><b>验收：</b>请 60 岁以上老人独立完成一次“打开—播放—留言”，全程不靠他人提示；任一步需要指导即记为该步不达标，修正后复测（试用人数按验证需要调整）。</p>
+    </div>
+
+    <div class="req">
+      <p class="t"><span>R3</span>版本与发布记录</p>
+      <p class="body">每次发布登记版本号、发布日期、内容清单、审核人与来源核验结果；修改后重新登记；下架保留记录，不删除历史。</p>
+      <p class="acc"><b>验收：</b>任取一集，能在 1 分钟内查到其版本号、审核人与来源信息；连续两次发布记录无缺项，缺项即判不通过并补齐。</p>
+    </div>
+  </section>
+
+  <section id="join" class="join">
+    <h2><span class="no">07</span>欢迎加入</h2>
+    <p>项目还在验证阶段，需要愿意一起把第一集做出来、并陪着老人试看的伙伴。可参与的方向：脚本与内容、分镜与画面、配音与字幕、适老化试用与访谈、页面与后台工程。</p>
+    <div class="rows">
+      <div class="row"><span class="lab">Issue 地址</span><span class="val">待填</span></div>
+      <div class="row"><span class="lab">内部群</span><span class="val">待填</span></div>
+      <div class="row"><span class="lab">报名方式</span><span class="val">待填</span></div>
+    </div>
+    <p class="roles">参与前请先读本页与 README，确认你认可“健康内容只做科普”的边界。</p>
+  </section>
+
+  <footer>
+    <div class="f1">内部项目发布页 · 草稿</div>
+    <div>健康内容仅作科普，不构成医疗建议或诊断。</div>
+  </footer>
+
+</div>
+</body>
+</html>
