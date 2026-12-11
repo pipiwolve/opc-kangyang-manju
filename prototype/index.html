@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原型总览 · 康养陪伴漫剧</title>
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body data-page="index">
+
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../index.html">康养陪伴漫剧 <span class="sub">原型骨架</span></a>
+    <nav class="nav" aria-label="原型页面导航">
+      <a href="index.html" data-page="index">总览</a>
+      <a href="play.html" data-page="play">播放页</a>
+      <a href="family.html" data-page="family">家庭留言</a>
+      <a href="admin.html" data-page="admin">运营后台</a>
+      <a href="../index.html">项目页</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="page-head">
+    <div class="kicker">Prototype Skeleton</div>
+    <h1>原型页面骨架</h1>
+    <p>按 README 的功能模块与四层架构，先把页面结构、导航和适老化交互定下来；内容与数据全部留空，等原型阶段再接。</p>
+    <div class="chips">
+      <span class="chip">阶段：立项与验证</span>
+      <span class="chip skeleton">骨架 · 无后端</span>
+      <span class="chip draft">占位数据，非真实内容</span>
+    </div>
+  </div>
+
+  <div class="notice">
+    健康内容仅作科普，不构成医疗建议或诊断。如有身体不适或用药疑问，请咨询医生或到正规医疗机构就诊。
+  </div>
+
+  <div class="section-title">
+    <span class="no">01</span>页面地图
+    <span class="hint">四个页面，共用一套样式与交互</span>
+  </div>
+  <ul class="map">
+    <li>
+      <div class="t">适老化播放页 <span class="path">prototype/play.html</span></div>
+      <p>打开即播的单集观看页：大字幕、语速与语音播报开关、来源标注条，末尾给出留言入口。对应 L2 播放与交互层。</p>
+      <div class="chips"><span class="chip">大字幕两行内</span><span class="chip">三步路径</span><span class="chip skeleton">视频源待接入</span></div>
+    </li>
+    <li>
+      <div class="t">家庭共看与留言 <span class="path">prototype/family.html</span></div>
+      <p>按集聚合留言，文字与语音两种入口各留一块位置，让留言成为下一次通话的话题。对应 L2 的留言入口。</p>
+      <div class="chips"><span class="chip">按集聚合</span><span class="chip skeleton">语音待接入</span></div>
+    </li>
+    <li>
+      <div class="t">运营后台 <span class="path">prototype/admin.html</span></div>
+      <p>选题池、内容生产、发布排期、来源核验、版本记录五个视图，覆盖 L1、L3、L4 的日常动作。</p>
+      <div class="chips"><span class="chip">五视图</span><span class="chip skeleton">无真实数据</span></div>
+    </li>
+    <li>
+      <div class="t">项目发布页（既有） <span class="path">index.html</span></div>
+      <p>仓库根目录已有的单文件发布页，说明痛点、模块、架构与参与方式。本骨架不改动它。</p>
+      <div class="chips"><span class="chip">保持原样</span></div>
+    </li>
+  </ul>
+
+  <div class="section-title">
+    <span class="no">02</span>页面与架构分层的对应
+    <span class="hint">边界仍为初步设想，待评审</span>
+  </div>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3>L1 内容生产层</h3>
+      <p>脚本 → 分镜 → 画面 → 配音 → 字幕。骨架落在后台「内容生产」视图：五步各占一格，显示每集体量。</p>
+    </div>
+    <div class="card">
+      <h3>L2 播放与交互层</h3>
+      <p>播放页与留言页。老人端只保留「播放」「字号」「语速」「留言」四个动作，其余全部收起。</p>
+    </div>
+    <div class="card">
+      <h3>L3 运营与数据层</h3>
+      <p>后台的选题池、发布排期与指标卡。指标只留位置，不填数字，避免把假设当结论。</p>
+    </div>
+    <div class="card">
+      <h3>L4 内容治理层</h3>
+      <p>来源核验与版本记录两个视图，对应 R1 来源字段和 R3 发布记录，是放行前的最后一道关口。</p>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <span class="no">03</span>骨架约定
+    <span class="hint">看代码前先读这四条</span>
+  </div>
+  <div class="card">
+    <p><b>一、没有后端。</b>所有列表数据写死在 HTML 里，或由 <code>assets/app.js</code> 在前端临时生成，刷新即重置。</p>
+  </div>
+  <div class="card">
+    <p><b>二、占位有标记。</b>待补内容用 <span class="placeholder">待填</span> 这样带虚线的样式标出来，不做成看似真实的数据。</p>
+  </div>
+  <div class="card">
+    <p><b>三、文案遵守项目口径。</b>健康内容只作科普、不承诺收益、不使用绝对化表述；每页页脚保留免责提示。</p>
+  </div>
+  <div class="card">
+    <p><b>四、字号可整体放大。</b>右上角「字号」提供默认 / 大 / 更大三档，播放页字幕跟随放大，用来验证老人可读性。</p>
+    <div class="btn-row" style="margin-top:.6rem">
+      <button class="btn" type="button" data-fs-set="md">默认</button>
+      <button class="btn" type="button" data-fs-set="lg">大</button>
+      <button class="btn" type="button" data-fs-set="xl">更大</button>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <span class="no">04</span>下一步
+  </div>
+  <div class="card">
+    <p>1. 来源核验表单：把机构、年份、原文标识做成必填，与 R1 的抽检口径对齐。</p>
+  </div>
+  <div class="card">
+    <p>2. 留言与语音：先定数据归属（按集、按家庭），再决定是否接后端。</p>
+  </div>
+  <div class="card">
+    <p>3. 播放页接入第一集成片，按 R2 请老人独立跑一次「打开—播放—留言」。</p>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <p class="disclaimer">健康内容仅作科普，不构成医疗建议或诊断。</p>
+  <p class="meta">康养陪伴漫剧 · 原型骨架 · 内部草稿，非上线产品</p>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

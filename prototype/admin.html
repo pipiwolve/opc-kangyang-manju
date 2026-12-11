@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>运营后台（骨架）· 康养陪伴漫剧</title>
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body data-page="admin">
+
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="index.html">康养陪伴漫剧 <span class="sub">原型骨架</span></a>
+    <nav class="nav" aria-label="原型页面导航">
+      <a href="index.html" data-page="index">总览</a>
+      <a href="play.html" data-page="play">播放页</a>
+      <a href="family.html" data-page="family">家庭留言</a>
+      <a href="admin.html" data-page="admin">运营后台</a>
+    </nav>
+    <div class="fs-group" role="group" aria-label="字号">
+      <span class="lab">字号</span>
+      <button class="btn" type="button" data-fs-set="md" aria-pressed="true">默认</button>
+      <button class="btn" type="button" data-fs-set="lg" aria-pressed="false">大</button>
+      <button class="btn" type="button" data-fs-set="xl" aria-pressed="false">更大</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap wide">
+
+  <div class="page-head">
+    <div class="kicker">L1 / L3 / L4 · 生产 · 运营 · 治理</div>
+    <h1>运营后台（骨架）</h1>
+    <p>五个视图对应日常五个动作：定选题、跟生产、排发布、核来源、记版本。指标与表格只留结构，不填数字。</p>
+    <div class="chips">
+      <span class="chip skeleton">骨架 · 无真实数据</span>
+      <span class="chip">对应 R1 来源核验</span>
+      <span class="chip">对应 R3 版本记录</span>
+    </div>
+  </div>
+
+  <div class="notice plain">
+    骨架说明：以下表格与指标均为结构占位，不含任何真实集数、完播率或留言数；接数据前不做结论。
+  </div>
+
+  <div class="metric-grid">
+    <div class="metric"><div class="k">在制集数</div><div class="v">— <small>待接线</small></div></div>
+    <div class="metric"><div class="k">待核来源</div><div class="v">— <small>待接线</small></div></div>
+    <div class="metric"><div class="k">本周排期</div><div class="v">— <small>待接线</small></div></div>
+    <div class="metric"><div class="k">留言条数</div><div class="v">— <small>待接线</small></div></div>
+  </div>
+
+  <div class="section-title">
+    <span class="no">01</span>工作台
+    <span class="hint">切标签只看结构，点击不会写入任何数据</span>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="后台视图">
+    <button role="tab" id="tab-ideas" aria-selected="true" aria-controls="panel-ideas" tabindex="0" type="button">选题池</button>
+    <button role="tab" id="tab-prod" aria-selected="false" aria-controls="panel-prod" tabindex="-1" type="button">内容生产</button>
+    <button role="tab" id="tab-sched" aria-selected="false" aria-controls="panel-sched" tabindex="-1" type="button">发布排期</button>
+    <button role="tab" id="tab-source" aria-selected="false" aria-controls="panel-source" tabindex="-1" type="button">来源核验</button>
+    <button role="tab" id="tab-version" aria-selected="false" aria-controls="panel-version" tabindex="-1" type="button">版本记录</button>
+  </div>
+
+  <section class="panel" id="panel-ideas" role="tabpanel" aria-labelledby="tab-ideas">
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">选题池表头结构</caption>
+        <thead>
+          <tr><th>选题</th><th>领域</th><th>优先级</th><th>状态</th><th>负责</th><th>更新</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="wrap-cell"><span class="placeholder">待填</span></td>
+            <td><span class="placeholder">待填</span></td>
+            <td><span class="status todo">待定</span></td>
+            <td><span class="status">未开始</span></td>
+            <td><span class="placeholder">待填</span></td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="empty" style="margin-top:.7rem">
+      <b>没有接入数据</b>
+      选题池正式版需要先定「一集只讲一件事」的判断口径，再接排期与产出。
+    </div>
+  </section>
+
+  <section class="panel" id="panel-prod" role="tabpanel" aria-labelledby="tab-prod" hidden>
+    <div class="grid cols-3">
+      <div class="card"><h3>1 脚本</h3><p>一集一件事，控制在老人能跟上的长度。</p></div>
+      <div class="card"><h3>2 分镜</h3><p>条漫式分镜，单格信息量少。</p></div>
+      <div class="card"><h3>3 画面</h3><p>AI 生成或手绘，保持同一套画风。</p></div>
+      <div class="card"><h3>4 配音</h3><p>语速慢于常规短视频，吐字清楚。</p></div>
+      <div class="card"><h3>5 字幕</h3><p>大字号、单屏不超过两行。</p></div>
+      <div class="card"><h3>产出</h3><p>成片 + 素材包（脚本、分镜、音轨、字幕）。</p></div>
+    </div>
+    <div class="empty" style="margin-top:.7rem">
+      <b>流程未接线</b>
+      每一集的当前所在环节、负责人与卡点，等第一集真跑一遍后再定字段。
+    </div>
+  </section>
+
+  <section class="panel" id="panel-sched" role="tabpanel" aria-labelledby="tab-sched" hidden>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>集数</th><th>标题</th><th>计划发布</th><th>来源核验</th><th>状态</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>第 01 集</td>
+            <td class="wrap-cell"><span class="placeholder">待填</span></td>
+            <td><span class="placeholder">待填</span></td>
+            <td><span class="status todo">未核验</span></td>
+            <td><span class="status">未排期</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="empty" style="margin-top:.7rem">
+      <b>排期为占位</b>
+      上线节奏取决于第一集实际产出周期，暂不写日期。
+    </div>
+  </section>
+
+  <section class="panel" id="panel-source" role="tabpanel" aria-labelledby="tab-source" hidden>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>集数</th><th>来源机构或指南</th><th>发布年份</th><th>原文标识</th><th>核验人</th><th>结果</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>第 01 集</td>
+            <td class="wrap-cell"><span class="placeholder">待填</span></td>
+            <td><span class="placeholder">待填</span></td>
+            <td class="wrap-cell"><span class="placeholder">待填</span></td>
+            <td><span class="placeholder">待填</span></td>
+            <td><span class="status todo">未核验</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="source" style="margin-top:.7rem">
+      <span><span class="k">放行规则</span>三字段完整且第三人可查到原文，才进入发布队列</span>
+      <span><span class="k">抽检</span>抽 10 条，1 条不可核验即判不通过并下架复核</span>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-version" role="tabpanel" aria-labelledby="tab-version" hidden>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>集数</th><th>版本号</th><th>发布日期</th><th>内容清单</th><th>审核人</th><th>来源核验</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>第 01 集</td>
+            <td><span class="placeholder">v0.x</span></td>
+            <td><span class="placeholder">待填</span></td>
+            <td class="wrap-cell"><span class="placeholder">待填</span></td>
+            <td><span class="placeholder">待填</span></td>
+            <td><span class="status todo">未核验</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="empty" style="margin-top:.7rem">
+      <b>记录只追加不删除</b>
+      修改后重新登记，下架保留历史；正式版需要把这条写成不可绕过的表单校验。
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p class="disclaimer">科普内容，不替代就医。健康内容仅作科普，不构成医疗建议或诊断。</p>
+  <p class="meta">康养陪伴漫剧 · 运营后台骨架 · 内部草稿，非上线产品</p>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

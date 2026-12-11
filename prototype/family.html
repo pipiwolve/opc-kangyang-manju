@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>家庭共看与留言（骨架）· 康养陪伴漫剧</title>
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body data-page="family">
+
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="index.html">康养陪伴漫剧 <span class="sub">原型骨架</span></a>
+    <nav class="nav" aria-label="原型页面导航">
+      <a href="index.html" data-page="index">总览</a>
+      <a href="play.html" data-page="play">播放页</a>
+      <a href="family.html" data-page="family">家庭留言</a>
+      <a href="admin.html" data-page="admin">运营后台</a>
+    </nav>
+    <div class="fs-group" role="group" aria-label="字号">
+      <span class="lab">字号</span>
+      <button class="btn" type="button" data-fs-set="md" aria-pressed="true">默认</button>
+      <button class="btn" type="button" data-fs-set="lg" aria-pressed="false">大</button>
+      <button class="btn" type="button" data-fs-set="xl" aria-pressed="false">更大</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="page-head">
+    <div class="kicker">L2 · 家庭共看与留言</div>
+    <h1>这一集的留言</h1>
+    <p>老人和子女看的是同一集，留言聚在这一集下面。下一次通话说不上来的话，可以从这里挑一句接着聊。</p>
+    <div class="chips">
+      <span class="chip">按集聚合</span>
+      <span class="chip skeleton">骨架 · 未接后端</span>
+      <span class="chip draft">示例留言为演示数据</span>
+    </div>
+  </div>
+
+  <div class="notice plain">
+    骨架说明：下方两条留言是演示内容，发送后只加到本页列表，刷新即消失；语音入口尚未接入。
+  </div>
+
+  <div class="card">
+    <div class="episode-bar">
+      <span class="t">第 01 集 · 示例标题（占位）</span>
+      <span class="chip">共看家庭：演示</span>
+      <a href="play.html" style="margin-left:auto">回到播放页</a>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <span class="no">01</span>留言
+    <span class="hint">共 2 条 · 演示</span>
+  </div>
+  <ul class="msg-list" id="msg-list">
+    <li class="msg demo">
+      <div class="who"><b>女儿（演示）</b><span>昨天 · 演示</span></div>
+      <p class="text">妈，这集讲的和你上次问的那个事有点像，你看完我们晚上聊聊。</p>
+    </li>
+    <li class="msg demo">
+      <div class="who"><b>老人（演示）</b><span>昨天 · 演示</span></div>
+      <p class="text">看完了，字幕够大。有一句没听清，等你回来再说。</p>
+    </li>
+  </ul>
+
+  <div class="section-title">
+    <span class="no">02</span>写一句
+  </div>
+  <form class="card" id="msg-form" novalidate>
+    <div class="field">
+      <label for="msg-text">留一句话（也可以录一段语音）</label>
+      <textarea id="msg-text" name="msg" rows="3" placeholder="例如：这集看完了，晚饭时聊聊"></textarea>
+      <p class="hint">骨架阶段不落库、不做审核；正式版需按内容治理要求保留记录。</p>
+    </div>
+    <div class="form-foot">
+      <button class="btn btn-primary" type="submit">发送</button>
+      <button class="btn" type="button" id="btn-voice">语音留言</button>
+      <span class="form-state" id="form-state" role="status">未接后端：只在本页演示。</span>
+    </div>
+  </form>
+
+  <div class="section-title">
+    <span class="no">03</span>这条链路还缺什么
+  </div>
+  <div class="card">
+    <p>· 数据归属：留言按集、按家庭，还是按账号；决定后端表结构。</p>
+  </div>
+  <div class="card">
+    <p>· 语音链路：录制、上传、播放三段都要先定存储位置。</p>
+  </div>
+  <div class="card">
+    <p>· 老人端输入：键盘输入对老人成本高，正式版优先语音与一句话模板。</p>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <p class="disclaimer">科普内容，不替代就医。健康内容仅作科普，不构成医疗建议或诊断。</p>
+  <p class="meta">康养陪伴漫剧 · 原型骨架 · 内部草稿，非上线产品</p>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
